@@ -1,0 +1,560 @@
+/* ===== ADDITIONAL UI STYLES ===== */
+
+/* Statistics Screen */
+.statistics-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeIn 0.3s ease;
+}
+
+.statistics-screen .overlay-content {
+    background: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 800px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.statistics-screen h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+}
+
+.statistics-screen h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.stat-card {
+    background: var(--bg-primary);
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px var(--shadow);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+/* Achievements */
+.achievements-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.achievement-item {
+    background: var(--bg-primary);
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.achievement-item.unlocked {
+    border-color: var(--success);
+    background: linear-gradient(135deg, var(--bg-primary), rgba(76, 175, 80, 0.1));
+}
+
+.achievement-item.locked {
+    opacity: 0.5;
+    filter: grayscale(1);
+}
+
+.achievement-item:hover {
+    transform: translateX(5px);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    min-width: 40px;
+    text-align: center;
+}
+
+.achievement-name {
+    font-weight: 600;
+    flex: 1;
+}
+
+/* Save/Load Menu */
+.save-load-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeIn 0.3s ease;
+}
+
+.save-load-menu .overlay-content {
+    background: var(--bg-secondary);
+    padding: 2rem;
+    border-radius: 12px;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.save-load-menu h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+}
+
+.save-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.save-slot {
+    background: var(--bg-primary);
+    padding: 1.5rem;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.save-slot.filled {
+    border-color: var(--accent-color);
+}
+
+.save-slot.empty {
+    opacity: 0.6;
+    border-style: dashed;
+}
+
+.save-slot:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px var(--shadow);
+}
+
+.save-slot-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.save-slot-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: all 0.3s ease;
+    color: var(--danger);
+}
+
+.btn-icon:hover {
+    transform: scale(1.2);
+    filter: brightness(1.5);
+}
+
+.save-slot-info {
+    margin: 1rem 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.save-slot-info > div {
+    margin: 0.5rem 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.save-slot-date {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.save-slot .btn {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Tower Tooltip */
+.tower-tooltip {
+    animation: fadeIn 0.2s ease;
+    max-width: 300px;
+}
+
+.tooltip-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.tooltip-icon {
+    font-size: 2rem;
+}
+
+.tooltip-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.tooltip-stats {
+    margin: 1rem 0;
+}
+
+.tooltip-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tooltip-stat:last-child {
+    border-bottom: none;
+}
+
+.tooltip-stat span:first-child {
+    color: var(--text-secondary);
+}
+
+.tooltip-stat span:last-child {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.tooltip-special {
+    background: rgba(76, 175, 80, 0.2);
+    padding: 0.5rem;
+    border-radius: 4px;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    border-left: 3px solid var(--success);
+}
+
+.tooltip-description {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    line-height: 1.5;
+}
+
+/* Hotkey Indicator */
+.tower-hotkey {
+    animation: pulse 2s ease infinite;
+}
+
+/* Performance Overlay */
+#performanceOverlay {
+    position: fixed;
+    top: 150px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    color: #00FF00;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    z-index: 1500;
+    min-width: 200px;
+    border: 2px solid #00FF00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+}
+
+#performanceOverlay > div:first-child {
+    color: #FFD700;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+#performanceOverlay > div {
+    margin: 5px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Skill Effect */
+.skill-effect {
+    position: fixed;
+    border: 3px solid #FFD700;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: skillPulse 1s ease-out;
+    z-index: 500;
+}
+
+@keyframes skillPulse {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Buff Indicator */
+.buff-indicator {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle, #FFD700, transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: buffPulse 2s ease-out;
+    z-index: 500;
+}
+
+@keyframes buffPulse {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* Wave Indicator */
+.wave-indicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    font-weight: 900;
+    color: #FFD700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+    z-index: 1000;
+    animation: waveAnnounce 2s ease-out;
+    pointer-events: none;
+}
+
+@keyframes waveAnnounce {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Game Notification */
+.game-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    color: white;
+    padding: 2rem 3rem;
+    border-radius: 12px;
+    border: 3px solid var(--accent-color);
+    z-index: 1500;
+    text-align: center;
+    animation: notificationPop 0.5s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.game-notification h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--accent-color);
+}
+
+.game-notification p {
+    font-size: 1.5rem;
+    color: #FFD700;
+}
+
+@keyframes notificationPop {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Close Button for Overlays */
+.overlay-content button.btn {
+    margin-top: 1rem;
+}
+
+/* Scrollbar Styling */
+.overlay-content::-webkit-scrollbar,
+.save-slots::-webkit-scrollbar {
+    width: 8px;
+}
+
+.overlay-content::-webkit-scrollbar-track,
+.save-slots::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+    border-radius: 4px;
+}
+
+.overlay-content::-webkit-scrollbar-thumb,
+.save-slots::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+
+.overlay-content::-webkit-scrollbar-thumb:hover,
+.save-slots::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .save-slots {
+        grid-template-columns: 1fr;
+    }
+
+    .achievements-list {
+        grid-template-columns: 1fr;
+    }
+
+    .tower-tooltip {
+        max-width: 250px;
+        font-size: 0.9rem;
+    }
+
+    #performanceOverlay {
+        top: 100px;
+        right: 10px;
+        font-size: 10px;
+        min-width: 150px;
+        padding: 10px;
+    }
+
+    .wave-indicator {
+        font-size: 3rem;
+    }
+
+    .game-notification {
+        padding: 1.5rem 2rem;
+    }
+
+    .game-notification h3 {
+        font-size: 1.5rem;
+    }
+
+    .game-notification p {
+        font-size: 1.2rem;
+    }
+
+    .overlay-content {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-card {
+        padding: 1rem;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .save-slot {
+        padding: 1rem;
+    }
+
+    .achievement-item {
+        padding: 0.75rem;
+    }
+
+    .achievement-icon {
+        font-size: 1.5rem;
+        min-width: 30px;
+    }
+
+    .wave-indicator {
+        font-size: 2rem;
+    }
+
+    .game-notification {
+        padding: 1rem 1.5rem;
+    }
+
+    .game-notification h3 {
+        font-size: 1.2rem;
+    }
+
+    .game-notification p {
+        font-size: 1rem;
+    }
+}

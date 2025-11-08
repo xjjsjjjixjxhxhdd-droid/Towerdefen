@@ -1,0 +1,355 @@
+/* ===== MAIN MENU ===== */
+#mainMenu {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    justify-content: center;
+    align-items: center;
+}
+
+.menu-container {
+    text-align: center;
+    animation: fadeInUp 0.6s ease;
+}
+
+.game-title {
+    font-size: 4rem;
+    color: white;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+    margin-bottom: 3rem;
+    letter-spacing: 4px;
+    animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3),
+                     0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3),
+                     0 0 40px rgba(255, 255, 255, 0.8);
+    }
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.menu-btn {
+    padding: 18px 60px;
+    background: white;
+    color: #667eea;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(102, 126, 234, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.menu-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.menu-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.menu-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.version-info {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+}
+
+/* ===== SETTINGS MENU ===== */
+#settingsMenu {
+    background: var(--bg-primary);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.settings-container {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 600px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 32px var(--shadow);
+    animation: scaleIn 0.3s ease;
+}
+
+.settings-container h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--accent-color);
+    text-align: center;
+}
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.setting-group {
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+.setting-group:last-child {
+    border-bottom: none;
+}
+
+.setting-group h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+}
+
+.setting-item label {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.setting-item select,
+.setting-item input[type="color"] {
+    padding: 8px 12px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.setting-item select:hover,
+.setting-item input[type="color"]:hover {
+    border-color: var(--accent-color);
+}
+
+.setting-item input[type="range"] {
+    width: 150px;
+    margin-right: 10px;
+}
+
+.setting-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.settings-footer {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: center;
+}
+
+.credits {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--border-color);
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+/* ===== DIFFICULTY MENU ===== */
+#difficultyMenu {
+    background: var(--bg-primary);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.difficulty-container {
+    max-width: 1200px;
+    width: 100%;
+    animation: fadeInUp 0.5s ease;
+}
+
+.difficulty-container h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-primary);
+}
+
+.difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.difficulty-card {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 3px solid transparent;
+}
+
+.difficulty-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px var(--shadow);
+    border-color: var(--accent-color);
+}
+
+.difficulty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.difficulty-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.difficulty-info {
+    margin-bottom: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.difficulty-info p {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+}
+
+.btn-difficulty {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-difficulty:hover {
+    background: var(--accent-hover);
+    transform: scale(1.05);
+}
+
+.difficulty-card[data-difficulty="easy"] {
+    border-top: 4px solid #4CAF50;
+}
+
+.difficulty-card[data-difficulty="normal"] {
+    border-top: 4px solid #2196F3;
+}
+
+.difficulty-card[data-difficulty="hard"] {
+    border-top: 4px solid #ff9800;
+}
+
+.difficulty-card[data-difficulty="nightmare"] {
+    border-top: 4px solid #f44336;
+}
+
+.difficulty-card[data-difficulty="infinite"] {
+    border-top: 4px solid #9c27b0;
+}
+
+/* ===== RESPONSIVE MENU ===== */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .menu-btn {
+        padding: 14px 40px;
+        font-size: 1.1rem;
+    }
+    
+    .settings-container {
+        padding: 1.5rem;
+    }
+    
+    .settings-container h2 {
+        font-size: 1.5rem;
+    }
+    
+    .difficulty-container h2 {
+        font-size: 2rem;
+    }
+    
+    .difficulty-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+    
+    .menu-btn {
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+    
+    .settings-container {
+        padding: 1rem;
+    }
+    
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .setting-item input[type="range"] {
+        width: 100%;
+    }
+}

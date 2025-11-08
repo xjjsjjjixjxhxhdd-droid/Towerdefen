@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower Defense Game</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/ui.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/additional.css">
+</head>
+<body>
+    <!-- Main Menu Screen -->
+    <div id="mainMenu" class="screen">
+        <div class="container">
+            <h1 class="game-title animate-fadeInDown">🏰 Tower Defense</h1>
+            <div class="menu-buttons animate-fadeInUp">
+                <button class="btn btn-primary btn-large" id="playBtn">▶️ Play Game</button>
+                <button class="btn btn-secondary" id="settingsBtn">⚙️ Settings</button>
+                <button class="btn btn-secondary" id="creditsBtn">ℹ️ Credits</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Difficulty Selection Screen -->
+    <div id="difficultyScreen" class="screen" style="display: none;">
+        <div class="container">
+            <h1>Select Difficulty</h1>
+            <div class="difficulty-grid">
+                <div class="difficulty-card easy">
+                    <h3>😊 Easy</h3>
+                    <p>Perfect for beginners</p>
+                    <ul>
+                        <li>Starting Gold: 1000</li>
+                        <li>Starting Health: 200</li>
+                        <li>Waves: 30</li>
+                    </ul>
+                    <button class="btn btn-primary" id="easyBtn">Play Easy</button>
+                </div>
+
+                <div class="difficulty-card medium">
+                    <h3>🙂 Medium</h3>
+                    <p>Balanced challenge</p>
+                    <ul>
+                        <li>Starting Gold: 800</li>
+                        <li>Starting Health: 150</li>
+                        <li>Waves: 40</li>
+                    </ul>
+                    <button class="btn btn-primary" id="mediumBtn">Play Medium</button>
+                </div>
+
+                <div class="difficulty-card hard">
+                    <h3>😐 Hard</h3>
+                    <p>For experienced players</p>
+                    <ul>
+                        <li>Starting Gold: 650</li>
+                        <li>Starting Health: 100</li>
+                        <li>Waves: 50</li>
+                    </ul>
+                    <button class="btn btn-primary" id="hardBtn">Play Hard</button>
+                </div>
+
+                <div class="difficulty-card expert">
+                    <h3>😰 Expert</h3>
+                    <p>Extreme difficulty</p>
+                    <ul>
+                        <li>Starting Gold: 500</li>
+                        <li>Starting Health: 50</li>
+                        <li>Waves: 60</li>
+                    </ul>
+                    <button class="btn btn-primary" id="expertBtn">Play Expert</button>
+                </div>
+
+                <div class="difficulty-card impossible">
+                    <h3>💀 Impossible</h3>
+                    <p>Endless survival mode</p>
+                    <ul>
+                        <li>Starting Gold: 400</li>
+                        <li>Starting Health: 20</li>
+                        <li>Waves: ∞</li>
+                    </ul>
+                    <button class="btn btn-primary" id="impossibleBtn">Play Impossible</button>
+                </div>
+            </div>
+            <button class="btn btn-secondary" id="backFromDifficulty">Back</button>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settingsScreen" class="screen" style="display: none;">
+        <div class="container">
+            <h1>⚙️ Settings</h1>
+
+            <!-- Visual Settings -->
+            <div class="settings-section">
+                <h3>🎨 Visual Settings</h3>
+                
+                <div class="setting-item">
+                    <label for="themeSelect">Theme:</label>
+                    <select id="themeSelect" class="setting-select">
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                        <option value="blue">Blue</option>
+                        <option value="green">Green</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="colorSelect">Color Scheme:</label>
+                    <select id="colorSelect" class="setting-select">
+                        <option value="default">Default</option>
+                        <option value="red">Red</option>
+                        <option value="blue">Blue</option>
+                        <option value="green">Green</option>
+                        <option value="purple">Purple</option>
+                    </select>
+                </div>
+
+                <div class="setting-item">
+                    <label for="graphicsQuality">Graphics Quality:</label>
+                    <select id="graphicsQuality" class="setting-select">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Audio Settings -->
+            <div class="settings-section">
+                <h3>🔊 Audio Settings</h3>
+                
+                <div class="setting-item">
+                    <label for="musicVolume">Music Volume: <span id="musicValue">70%</span></label>
+                    <input type="range" id="musicVolume" min="0" max="100" value="70" class="setting-slider">
+                </div>
+
+                <div class="setting-item">
+                    <label for="sfxVolume">SFX Volume: <span id="sfxValue">80%</span></label>
+                    <input type="range" id="sfxVolume" min="0" max="100" value="80" class="setting-slider">
+                </div>
+            </div>
+
+            <!-- Game Settings -->
+            <div class="settings-section">
+                <h3>🎮 Game Settings</h3>
+                
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="showFPS">
+                        Show FPS Counter
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="showGrid">
+                        Show Grid
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="particleEffects" checked>
+                        Particle Effects
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="autoSkipWave">
+                        Auto Start Next Wave
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="autoSave" checked>
+                        Auto Save
+                    </label>
+                </div>
+            </div>
+
+            <!-- Additional Options -->
+            <div class="settings-section">
+                <h3>📊 Game Options</h3>
+                
+                <button class="btn btn-primary" id="statsBtn" style="width: 100%; margin-bottom: 10px;">
+                    📊 View Statistics
+                </button>
+
+                <button class="btn btn-primary" id="saveGameBtn" style="width: 100%; margin-bottom: 10px;">
+                    💾 Save Game
+                </button>
+
+                <button class="btn btn-primary" id="loadGameBtn" style="width: 100%; margin-bottom: 10px;">
+                    📂 Load Game
+                </button>
+
+                <button class="btn btn-secondary" id="perfToggle" style="width: 100%;">
+                    ⚡ Performance Monitor
+                </button>
+            </div>
+
+            <button class="btn btn-secondary" id="backFromSettings">Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen" style="display: none;">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="resource-display">
+                <div class="resource-item gold">
+                    <span class="resource-icon">💰</span>
+                    <span class="resource-amount" id="goldAmount">0</span>
+                </div>
+                <div class="resource-item health">
+                    <span class="resource-icon">❤️</span>
+                    <span class="resource-amount" id="healthAmount">0</span>
+                </div>
+            </div>
+
+            <div class="wave-display">
+                <span>Wave</span>
+                <span id="waveNumber">1</span>
+                <span>/</span>
+                <span id="totalWaves">30</span>
+            </div>
+
+            <div class="game-info">
+                <span id="gameTime">00:00</span>
+                <span id="fpsCounter" style="margin-left: 15px;">FPS: 60</span>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Tower Panel -->
+        <div class="tower-panel">
+            <h3>Towers</h3>
+            <div class="tower-list" id="towerList">
+                <!-- Towers will be added dynamically -->
+            </div>
+        </div>
+
+        <!-- Tower Info Panel -->
+        <div class="tower-info-panel" id="towerInfoPanel" style="display: none;">
+            <button class="close-btn" id="closeTowerInfo">✕</button>
+            
+            <h3 id="towerName">Tower Name</h3>
+            
+            <div class="tower-stats">
+                <div class="stat-row">
+                    <span>Damage:</span>
+                    <span id="towerDamage">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>Range:</span>
+                    <span id="towerRange">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>DPS:</span>
+                    <span id="towerDPS">0</span>
+                </div>
+                <div class="stat-row">
+                    <span>Fire Rate:</span>
+                    <span id="towerSpeed">0</span>
+                </div>
+            </div>
+
+            <div class="upgrade-section">
+                <h4>Upgrades</h4>
+                
+                <div class="upgrade-path">
+                    <div class="path-header">
+                        <span>Path 1</span>
+                        <span class="path-level" id="path1Level">0/5</span>
+                    </div>
+                    <button class="btn btn-upgrade" id="upgradePath1">
+                        Upgrade (<span id="path1Cost">0</span>G)
+                    </button>
+                    <button class="btn btn-upgrade-max" id="upgradeMaxPath1">
+                        Max Upgrade
+                    </button>
+                </div>
+
+                <div class="upgrade-path">
+                    <div class="path-header">
+                        <span>Path 2</span>
+                        <span class="path-level" id="path2Level">0/5</span>
+                    </div>
+                    <button class="btn btn-upgrade" id="upgradePath2">
+                        Upgrade (<span id="path2Cost">0</span>G)
+                    </button>
+                    <button class="btn btn-upgrade-max" id="upgradeMaxPath2">
+                        Max Upgrade
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn btn-sell" id="sellTower">
+                Sell (<span id="sellValue">0</span>G)
+            </button>
+        </div>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <button class="control-btn" id="speedBtn">
+                <span id="speedText">1x</span>
+            </button>
+            <button class="control-btn" id="pauseBtn">⏸️</button>
+            <button class="control-btn" id="menuBtn">☰</button>
+        </div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pauseMenu" class="overlay-menu" style="display: none;">
+        <div class="overlay-content">
+            <h2>⏸️ PAUSED</h2>
+            
+            <button class="btn btn-primary" id="resumeBtn">Resume</button>
+            <button class="btn btn-secondary" id="saveQuickBtn">Quick Save (F5)</button>
+            <button class="btn btn-secondary" id="loadQuickBtn">Quick Load (F9)</button>
+            <button class="btn btn-secondary" id="viewStatsBtn">Statistics</button>
+            <button class="btn btn-secondary" id="settingsFromPauseBtn">Settings</button>
+            <button class="btn btn-danger" id="exitToMenuBtn">Exit to Menu</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/storage.js"></script>
+    <script src="js/config.js"></script>
+    
+    <!-- Systems -->
+    <script src="js/systems/PathSystem.js"></script>
+    <script src="js/systems/ProjectileSystem.js"></script>
+    <script src="js/systems/UpgradeSystem.js"></script>
+    <script src="js/systems/BuffSystem.js"></script>
+    <script src="js/systems/MacroSystem.js"></script>
+    <script src="js/systems/SaveLoadSystem.js"></script>
+    
+    <!-- Optimization -->
+    <script src="js/optimization/PerformanceManager.js"></script>
+    
+    <!-- UI -->
+    <script src="js/ui/TowerSelectionUI.js"></script>
+    <script src="js/ui/StatisticsUI.js"></script>
+    
+    <!-- Towers -->
+    <script src="js/towers/Tower.js"></script>
+    <script src="js/towers/Pistol.js"></script>
+    <script src="js/towers/SMG.js"></script>
+    <script src="js/towers/Minigun.js"></script>
+    <script src="js/towers/Farm.js"></script>
+    <script src="js/towers/Flamethrower.js"></script>
+    <script src="js/towers/Commander.js"></script>
+    <script src="js/towers/DJ.js"></script>
+    <script src="js/towers/Bunker.js"></script>
+    <script src="js/towers/Helicopter.js"></script>
+    <script src="js/towers/AC130.js"></script>
+    <script src="js/towers/Battleship.js"></script>
+    <script src="js/towers/Barracks.js"></script>
+    
+    <!-- Managers -->
+    <script src="js/managers/AudioManager.js"></script>
+    <script src="js/managers/WaveManager.js"></script>
+    <script src="js/managers/UIManager.js"></script>
+    <script src="js/managers/GameManager.js"></script>
+    
+    <!-- Main -->
+        <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,929 @@
+/* ===== GAME SCREEN ===== */
+
+#gameScreen {
+    background: var(--bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ===== GAME CANVAS ===== */
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2d5016 0%, #1a3a0f 100%);
+    image-rendering: pixelated;
+    image-rendering: -moz-crisp-edges;
+    image-rendering: crisp-edges;
+}
+
+/* ===== GAME NOTIFICATIONS ===== */
+.game-notification {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 2rem 3rem;
+    border-radius: 16px;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    z-index: 500;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    animation: scaleIn 0.5s ease;
+}
+
+.game-notification.wave-start {
+    background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+}
+
+.game-notification.wave-complete {
+    background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+}
+
+.game-notification.game-over {
+    background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+}
+
+.game-notification.victory {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+}
+
+/* ===== WAVE INDICATOR ===== */
+.wave-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    font-weight: 900;
+    color: white;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.8);
+    z-index: 400;
+    animation: waveAnnounce 2s ease;
+    pointer-events: none;
+}
+
+@keyframes waveAnnounce {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* ===== DAMAGE NUMBERS ===== */
+.damage-number {
+    position: absolute;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #FFFFFF;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8),
+                 -1px -1px 2px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+    z-index: 300;
+    animation: damageFloat 1s ease-out forwards;
+}
+
+.damage-number.critical {
+    color: #FF0000;
+    font-size: 2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8),
+                 0 0 10px #FF0000;
+}
+
+@keyframes damageFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.8);
+    }
+}
+
+/* ===== GOLD POPUP ===== */
+.gold-popup {
+    position: absolute;
+    color: #FFD700;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+    z-index: 300;
+    animation: goldFloat 1.5s ease-out forwards;
+}
+
+@keyframes goldFloat {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) scale(1.2);
+    }
+}
+
+/* ===== PROJECTILES ===== */
+.projectile {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #FFD700;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #FFD700;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.projectile.bullet {
+    background: #FFA500;
+    box-shadow: 0 0 8px #FFA500;
+}
+
+.projectile.missile {
+    width: 12px;
+    height: 4px;
+    background: #FF4444;
+    border-radius: 2px;
+    box-shadow: 0 0 12px #FF4444;
+}
+
+.projectile.laser {
+    width: 3px;
+    height: 30px;
+    background: linear-gradient(to bottom, #00FFFF, transparent);
+    border-radius: 0;
+    box-shadow: 0 0 15px #00FFFF;
+}
+
+/* ===== EXPLOSIONS ===== */
+.explosion {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFA500 0%, #FF4500 50%, transparent 100%);
+    pointer-events: none;
+    z-index: 250;
+    animation: explode 0.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+/* ===== BUFF INDICATORS ===== */
+.buff-indicator {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid #4CAF50;
+    background: rgba(76, 175, 80, 0.3);
+    pointer-events: none;
+    z-index: 150;
+    animation: buffPulse 1s ease-in-out infinite;
+}
+
+@keyframes buffPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+/* ===== SKILL EFFECTS ===== */
+.skill-effect {
+    position: absolute;
+    border-radius: 50%;
+    border: 4px solid #FFD700;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.3) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 180;
+    animation: skillWave 1s ease-out forwards;
+}
+
+@keyframes skillWave {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* ===== PATH INDICATORS ===== */
+.path-cell {
+    position: absolute;
+    background: rgba(139, 69, 19, 0.3);
+    border: 1px solid rgba(139, 69, 19, 0.5);
+    pointer-events: none;
+}
+
+.path-arrow {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 1.5rem;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ===== GRID OVERLAY ===== */
+.grid-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.1;
+}
+
+.grid-cell {
+    position: absolute;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ===== TOWER PLACEMENT ===== */
+.placement-indicator {
+    position: absolute;
+    border: 3px solid var(--accent-color);
+    border-radius: 8px;
+    background: rgba(76, 175, 80, 0.2);
+    pointer-events: none;
+    z-index: 100;
+    animation: placementBlink 0.5s ease-in-out infinite;
+}
+
+.placement-indicator.invalid {
+    border-color: #FF4444;
+    background: rgba(255, 68, 68, 0.2);
+}
+
+@keyframes placementBlink {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* ===== RANGE CIRCLE ===== */
+.range-circle {
+    position: absolute;
+    border: 2px dashed var(--accent-color);
+    border-radius: 50%;
+    background: rgba(76, 175, 80, 0.1);
+    pointer-events: none;
+    z-index: 90;
+    animation: rangeExpand 0.3s ease-out;
+}
+
+@keyframes rangeExpand {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== ENEMY HEALTH BARS ===== */
+.enemy-health-bar {
+    position: absolute;
+    width: 40px;
+    height: 5px;
+    background: #333333;
+    border-radius: 3px;
+    overflow: hidden;
+    z-index: 120;
+}
+
+.enemy-health-fill {
+    height: 100%;
+    background: linear-gradient(to right, #4CAF50, #8BC34A);
+    transition: width 0.2s ease;
+}
+
+.enemy-health-fill.low {
+    background: linear-gradient(to right, #FF9800, #FFA726);
+}
+
+.enemy-health-fill.critical {
+    background: linear-gradient(to right, #f44336, #FF5252);
+}
+
+/* ===== BOSS HEALTH BAR ===== */
+.boss-health-bar {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
+    padding: 5px;
+    z-index: 400;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.boss-health-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, #8B0000, #DC143C);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 20px #DC143C;
+}
+
+.boss-name {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* ===== PARTICLE SYSTEM ===== */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 280;
+}
+
+.particle.fire {
+    background: radial-gradient(circle, #FFA500, #FF4500);
+    box-shadow: 0 0 10px #FF4500;
+    animation: fireParticle 1s ease-out forwards;
+}
+
+.particle.smoke {
+    background: radial-gradient(circle, #888888, #444444);
+    animation: smokeParticle 2s ease-out forwards;
+}
+
+.particle.spark {
+    background: #FFD700;
+    box-shadow: 0 0 8px #FFD700;
+    animation: sparkParticle 0.8s ease-out forwards;
+}
+
+@keyframes fireParticle {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-50px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes smokeParticle {
+    0% {
+        transform: translateY(0) scale(0.5);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100px) scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkParticle {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* ===== MINIMAP ===== */
+.minimap {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    z-index: 350;
+    overflow: hidden;
+}
+
+.minimap canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* ===== GAME OVER SCREEN ===== */
+.game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.5s ease;
+}
+
+.game-over-content {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    animation: scaleIn 0.5s ease;
+    max-width: 500px;
+}
+
+.game-over-content h2 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--danger);
+}
+
+.game-over-content.victory h2 {
+    color: var(--success);
+}
+
+.game-over-stats {
+    margin: 2rem 0;
+    text-align: left;
+}
+
+.game-over-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.game-over-stat:last-child {
+    border-bottom: none;
+}
+
+.game-over-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.game-over-buttons .btn {
+    flex: 1;
+}
+
+/* ===== VICTORY SCREEN ===== */
+.victory-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(76, 175, 80, 0.95) 0%, rgba(56, 142, 60, 0.95) 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.5s ease;
+}
+
+.victory-content {
+    text-align: center;
+    color: white;
+    animation: scaleIn 0.5s ease;
+}
+
+.victory-content h2 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+    animation: bounce 1s ease infinite;
+}
+
+.victory-stars {
+    font-size: 3rem;
+    margin: 2rem 0;
+}
+
+/* ===== TOOLTIP ===== */
+.game-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    pointer-events: none;
+    z-index: 1500;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.2s ease;
+}
+
+.game-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid rgba(0, 0, 0, 0.9);
+}
+
+/* ===== LOADING INDICATOR ===== */
+.game-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 900;
+}
+
+.game-loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--accent-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+.game-loading-text {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* ===== COMBO INDICATOR ===== */
+.combo-indicator {
+    position: absolute;
+    top: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 450;
+    animation: comboPulse 0.5s ease;
+}
+
+@keyframes comboPulse {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.2);
+    }
+}
+
+/* ===== ACHIEVEMENT POPUP ===== */
+.achievement-popup {
+    position: absolute;
+    top: 100px;
+    right: -400px;
+    width: 350px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    z-index: 1100;
+    animation: achievementSlide 4s ease;
+}
+
+@keyframes achievementSlide {
+    0%, 100% {
+        right: -400px;
+    }
+    10%, 90% {
+        right: 20px;
+    }
+}
+
+.achievement-popup h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+.achievement-popup p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* ===== WAVE PROGRESS BAR ===== */
+.wave-progress {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    overflow: hidden;
+    z-index: 350;
+}
+
+.wave-progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, #4CAF50, #8BC34A);
+    transition: width 0.3s ease;
+    box-shadow: 0 0 10px #4CAF50;
+}
+
+.wave-progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* ===== RESPONSIVE GAME ===== */
+@media (max-width: 1024px) {
+    .boss-health-bar {
+        width: 400px;
+        height: 25px;
+    }
+    
+    .minimap {
+        width: 150px;
+        height: 112px;
+    }
+    
+    .wave-progress {
+        width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-notification {
+        font-size: 1.5rem;
+        padding: 1.5rem 2rem;
+    }
+    
+    .wave-indicator {
+        font-size: 3rem;
+    }
+    
+    .boss-health-bar {
+        width: 300px;
+        height: 20px;
+    }
+    
+    .boss-name {
+        font-size: 1rem;
+    }
+    
+    .minimap {
+        width: 120px;
+        height: 90px;
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .wave-progress {
+        width: 250px;
+        height: 15px;
+    }
+    
+    .combo-indicator {
+        font-size: 1.2rem;
+        padding: 10px 20px;
+    }
+    
+    .achievement-popup {
+        width: 280px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-notification {
+        font-size: 1.2rem;
+        padding: 1rem 1.5rem;
+    }
+    
+    .wave-indicator {
+        font-size: 2rem;
+    }
+    
+    .boss-health-bar {
+        width: calc(100% - 40px);
+        height: 18px;
+    }
+    
+    .minimap {
+        display: none;
+    }
+    
+    .wave-progress {
+        width: calc(100% - 40px);
+    }
+    
+    .game-over-content {
+        padding: 2rem;
+        margin: 20px;
+    }
+    
+    .game-over-content h2 {
+        font-size: 2rem;
+    }
+    
+    .game-over-buttons {
+        flex-direction: column;
+    }
+}
+
+/* ===== SPECIAL EFFECTS ===== */
+.screen-shake {
+    animation: shake 0.5s ease;
+}
+
+.flash-effect {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    pointer-events: none;
+    z-index: 600;
+    animation: flash 0.3s ease;
+}
+
+@keyframes flash {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ===== TOWER ANIMATIONS ===== */
+.tower-shooting {
+    animation: towerRecoil 0.1s ease;
+}
+
+@keyframes towerRecoil {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+}
+
+.tower-upgrading {
+    animation: towerUpgrade 0.5s ease;
+}
+
+@keyframes towerUpgrade {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+    50% {
+        transform: scale(1.2);
+        filter: brightness(1.5);
+    }
+}
+
+/* ===== ENEMY ANIMATIONS ===== */
+.enemy-hit {
+    animation: enemyFlash 0.2s ease;
+}
+
+@keyframes enemyFlash {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(2);
+    }
+}
+
+.enemy-frozen {
+    filter: hue-rotate(180deg) brightness(1.2);
+    animation: frozen 0.5s ease infinite;
+}
+
+@keyframes frozen {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.enemy-burning {
+    filter: hue-rotate(-30deg) brightness(1.3);
+    animation: burning 0.3s ease infinite;
+}
+
+@keyframes burning {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+/* ===== CURSOR STYLES ===== */
+#gameCanvas.placing-tower {
+    cursor: crosshair;
+}
+
+#gameCanvas.selecting-tower {
+    cursor: pointer;
+}
+
+#gameCanvas.invalid-placement {
+    cursor: not-allowed;
+}
+
+/* ===== DEBUG MODE ===== */
+.debug-info {
+    position: absolute;
+    top: 120px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #00FF00;
+    padding: 10px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    z-index: 1200;
+    max-width: 300px;
+}
+
+.debug-info div {
+    margin: 3px 0;
+}
